@@ -35,50 +35,76 @@ namespace OyunSunucusuYonetimi
 
         private void TasarimOlustur()
         {
-            Text = "Sunucu Yönetimi";
-            Size = new Size(1000, 720);
+           Text = "Sunucu Yönetimi";
+            Size = new Size(1000, 760);
             StartPosition = FormStartPosition.CenterScreen;
             BackColor = Color.FromArgb(25, 35, 55);
             Font = new Font("Segoe UI", 10F);
-
+            
             Label lblBaslik = new Label();
             lblBaslik.Text = "SUNUCU YÖNETİMİ";
             lblBaslik.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblBaslik.ForeColor = Color.White;
             lblBaslik.Location = new Point(30, 20);
-            lblBaslik.Size = new Size(900, 45);
+            lblBaslik.Size = new Size(920, 45);
             lblBaslik.TextAlign = ContentAlignment.MiddleCenter;
             Controls.Add(lblBaslik);
-
-            txtSunucuAdi = AlanOlustur("Sunucu Adı", 90, 30);
-            txtBolge = AlanOlustur("Bölge", 90, 260);
-            txtMaksOyuncu = AlanOlustur("Maksimum Oyuncu", 90, 490);
-            txtAktifOyuncu = AlanOlustur("Aktif Oyuncu", 175, 30);
-
-            Label lblArama = new Label();
-            lblArama.Text = "Sunucu Ara:";
-            lblArama.ForeColor = Color.White;
-            lblArama.Location = new Point(260, 180);
-            lblArama.Size = new Size(100, 25);
-            Controls.Add(lblArama);
-
+            
+            txtSunucuAdi = AlanOlustur("Sunucu Adı", 90, 35);
+            txtBolge = AlanOlustur("Bölge", 155, 35);
+            txtMaksOyuncu = AlanOlustur("Maksimum Oyuncu", 220, 35);
+            txtAktifOyuncu = AlanOlustur("Aktif Oyuncu", 285, 35);
+            
+            btnEkle = ButonOlustur("SUNUCU EKLE", 420, 90, 170);
+            btnEkle.Click += btnEkle_Click;
+            
+            btnGuncelle = ButonOlustur("GÜNCELLE", 420, 145, 170);
+            btnGuncelle.Click += btnGuncelle_Click;
+            
+            btnSil = ButonOlustur("SUNUCU SİL", 420, 200, 170);
+            btnSil.Click += btnSil_Click;
+            
+            btnTemizle = ButonOlustur("TEMİZLE", 420, 255, 170);
+            btnTemizle.Click += btnTemizle_Click;
+            
             txtArama = new TextBox();
-            txtArama.Location = new Point(360, 177);
-            txtArama.Size = new Size(230, 30);
+            txtArama.Location = new Point(35, 365);
+            txtArama.Size = new Size(300, 30);
             txtArama.BackColor = Color.White;
-            txtArama.ForeColor = Color.Black;
+            txtArama.ForeColor = Color.Gray;
             txtArama.BorderStyle = BorderStyle.FixedSingle;
+            txtArama.Font = new Font("Segoe UI", 10F);
+            txtArama.Text = "Sunucu ara...";
+            
+            txtArama.Enter += (s, e) =>
+            {
+                if (txtArama.Text == "Sunucu ara...")
+                {
+                    txtArama.Clear();
+                    txtArama.ForeColor = Color.Black;
+                }
+            };
+            
+            txtArama.Leave += (s, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(txtArama.Text))
+                {
+                    txtArama.Text = "Sunucu ara...";
+                    txtArama.ForeColor = Color.Gray;
+                }
+            };
+            
             Controls.Add(txtArama);
-
-            btnAra = ButonOlustur("ARA", 610, 173, 100);
+            
+            btnAra = ButonOlustur("ARA", 355, 358, 90);
             btnAra.Click += btnAra_Click;
-
-            btnYenile = ButonOlustur("YENİLE", 725, 173, 110);
+            
+            btnYenile = ButonOlustur("YENİLE", 465, 358, 110);
             btnYenile.Click += btnYenile_Click;
-
+            
             dgvSunucular = new DataGridView();
-            dgvSunucular.Location = new Point(30, 235);
-            dgvSunucular.Size = new Size(920, 330);
+            dgvSunucular.Location = new Point(30, 420);
+            dgvSunucular.Size = new Size(920, 270);
             dgvSunucular.BackgroundColor = Color.White;
             dgvSunucular.ForeColor = Color.Black;
             dgvSunucular.BorderStyle = BorderStyle.None;
@@ -90,53 +116,44 @@ namespace OyunSunucusuYonetimi
             dgvSunucular.ReadOnly = true;
             dgvSunucular.AllowUserToAddRows = false;
             dgvSunucular.RowHeadersVisible = false;
+            
             dgvSunucular.ColumnHeadersDefaultCellStyle.BackColor =
                 Color.FromArgb(35, 110, 180);
             dgvSunucular.ColumnHeadersDefaultCellStyle.ForeColor =
                 Color.White;
             dgvSunucular.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Segoe UI", 10F, FontStyle.Bold);
+            
             dgvSunucular.EnableHeadersVisualStyles = false;
+            
             dgvSunucular.DefaultCellStyle.SelectionBackColor =
                 Color.FromArgb(190, 215, 240);
             dgvSunucular.DefaultCellStyle.SelectionForeColor =
                 Color.Black;
-
+            
             dgvSunucular.CellClick += dgvSunucular_CellClick;
             Controls.Add(dgvSunucular);
-
-            btnEkle = ButonOlustur("SUNUCU EKLE", 70, 590, 160);
-            btnEkle.Click += btnEkle_Click;
-
-            btnGuncelle = ButonOlustur("GÜNCELLE", 250, 590, 160);
-            btnGuncelle.Click += btnGuncelle_Click;
-
-            btnSil = ButonOlustur("SUNUCU SİL", 430, 590, 160);
-            btnSil.Click += btnSil_Click;
-
-            btnTemizle = ButonOlustur("TEMİZLE", 610, 590, 160);
-            btnTemizle.Click += btnTemizle_Click;
         }
 
-        private TextBox AlanOlustur(string baslik, int y, int x)
+       private TextBox AlanOlustur(string baslik, int y, int x)
         {
             Label lbl = new Label();
             lbl.Text = baslik;
             lbl.Location = new Point(x, y);
-            lbl.Size = new Size(190, 25);
+            lbl.Size = new Size(220, 25);
             lbl.ForeColor = Color.White;
             lbl.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             Controls.Add(lbl);
-
+        
             TextBox txt = new TextBox();
-            txt.Location = new Point(x, y + 30);
-            txt.Size = new Size(190, 30);
+            txt.Location = new Point(x, y + 28);
+            txt.Size = new Size(300, 30);
             txt.BackColor = Color.White;
             txt.ForeColor = Color.Black;
             txt.BorderStyle = BorderStyle.FixedSingle;
             txt.Font = new Font("Segoe UI", 10F);
             Controls.Add(txt);
-
+        
             return txt;
         }
 
@@ -378,7 +395,8 @@ namespace OyunSunucusuYonetimi
                     using (SqlCommand komut = new SqlCommand(sorgu, baglanti))
                     {
                         komut.Parameters.AddWithValue(
-                            "@arama", "%" + txtArama.Text.Trim() + "%"
+                           "@arama",
+                            "%" + (txtArama.Text == "Sunucu ara..." ? "" : txtArama.Text.Trim()) + "%"
                         );
 
                         using (SqlDataAdapter adapter =
