@@ -70,5 +70,19 @@ namespace OyunSunucusuYonetimi
                 frm.ShowDialog();
             }
         }
+        private void btnCikis_Click(object sender, EventArgs e)
+        {
+                DialogResult sonuc = MessageBox.Show(
+              "Uygulamadan çıkmak istediğinize emin misiniz?",
+              "Çıkış Onayı",
+              MessageBoxButtons.YesNo,
+              MessageBoxIcon.Question
+          );
+
+        if (sonuc == DialogResult.Yes)
+        {
+            Application.Exit();
+        }
+}
     }
 }
