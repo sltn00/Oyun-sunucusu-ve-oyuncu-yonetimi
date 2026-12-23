@@ -23,6 +23,12 @@ namespace OyunSunucusuYonetimi
             YuvarlakKose(btnRaporlar, 30);
             YuvarlakKose(btnSunucular, 30);
             YuvarlakKose(btnTurnuvalar, 30);
+            YuvarlakKose(btnBan, 30);
+            YuvarlakKose(btnSikayet, 30);
+            YuvarlakKose(btnEnvanter, 30);
+            YuvarlakKose(btnHiletespit, 30);
+            YuvarlakKose(btnGorevler, 30);
+            YuvarlakKose(btnMicrotransaction, 30);
 
         }
 
@@ -83,6 +89,68 @@ namespace OyunSunucusuYonetimi
         {
             Application.Exit();
         }
-}
+    }
+            private void btnTurnuvalar_Click(object sender, EventArgs e)
+    {
+        using (FrmTurnuvaYonetimi frm = new FrmTurnuvaYonetimi())
+        {
+            frm.ShowDialog();
+        }
+    }
+
+        private void btnRaporlar_Click(object sender, EventArgs e)
+        {
+            using (FrmIstatistikRaporlar frm = new FrmIstatistikRaporlar())
+            {
+                frm.ShowDialog();
+            }
+        }
+        private void btnHiletespit_Click(object sender, EventArgs e)
+        {
+            using (FrmHileTespit frm = new FrmHileTespit())
+            {
+                frm.ShowDialog();
+            }
+        }
+
+        private void btnBan_Click(object sender, EventArgs e)
+        {
+            using (FrmBanYonetimi frm = new FrmBanYonetimi())
+            {
+                frm.ShowDialog();
+            }
+        }
+        
+        private void btnSikayet_Click(object sender, EventArgs e)
+        {
+            using (FrmSikayetYonetimi frm = new FrmSikayetYonetimi())
+            {
+                frm.ShowDialog();
+            }
+        }
+        
+        private void btnEnvanter_Click(object sender, EventArgs e)
+        {
+            using (FrmEnvanterYonetimi frm = new FrmEnvanterYonetimi())
+            {
+                frm.ShowDialog();
+            }
+        }
+        
+        private void btnGorevler_Click(object sender, EventArgs e)
+        {
+            using (FrmGorevYonetimi frm = new FrmGorevYonetimi())
+            {
+                frm.ShowDialog();
+            }
+        }
+        
+        private void btnMivrotransaction_Click(object sender, EventArgs e)
+        {
+            using (FrmMicrotransactionYonetimi frm = new FrmMicrotransactionYonetimi())
+            {
+                frm.ShowDialog();
+            }
+        }
     }
 }
